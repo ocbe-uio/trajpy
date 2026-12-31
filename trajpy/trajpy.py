@@ -25,9 +25,15 @@ class Trajectory(object):
         and the spatial axis self._r.
 
         :param trajectory: 2D trajectory as a function of time (t, x, y)
-        :param params: use params for passing parameters into np.genfromtxt()
+        :param params: Keyword arguments for np.genfromtxt(). CSV files default
+            to a comma delimiter and one header row. Use skip_header=0 for
+            headerless CSV files.
         """
         if type(trajectory) is str:
+            if trajectory.lower().endswith(".csv"):
+                params.setdefault("delimiter", ",")
+                params.setdefault("skip_header", 1)
+                params.setdefault("ndmin", 2)
             trajectory = np.genfromtxt(trajectory, **params)
 
         if type(trajectory) is np.ndarray:

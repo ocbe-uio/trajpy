@@ -93,13 +93,12 @@ First we import the package
 ```python
 import trajpy.trajpy as tj
 ```
-Then we load the data sample provided in this repository, we pass the arguments `skip_header=1`
- to skip the first line of the file and `delimiter=','` to specify the file format
+Load the sample trajectory directly. For `.csv` files, TrajPy skips one header
+row and separates fields with commas by default. Pass `skip_header=0` for a file
+without a header or `delimiter=';'` for semicolon-separated values.
 ``` python
 filename = 'data/samples/sample.csv'
-r = tj.Trajectory(filename,
-                  skip_header=1,
-                  delimiter=',')
+r = tj.Trajectory(filename)
 ```
 Finally, for computing a set of features for trajectory analysis we can simple run the function `r.compute_features()`
 ```python
